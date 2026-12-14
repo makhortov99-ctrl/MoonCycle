@@ -2,12 +2,10 @@
 
 ## Текущее размещение
 
-Проект создан в Vercel и production-сборка имеет состояние `READY`. Адрес `https://mooncycle-lyoha-9000.vercel.app/` пока защищён Vercel Authentication и не является общедоступным. Открытие доступа требует отдельного подтверждения владельца проекта.
+Проект размещён на Vercel: [открыть MoonCycle](https://mooncycle-lyoha-9000.vercel.app/). Production-сборка имеет состояние `READY`, доступ открыт без входа в Vercel. Проверены HTTP 200 для главной страницы, JavaScript, манифеста PWA, service worker и иконок.
 
 Текущий деплой отправлен из исходных файлов напрямую в Vercel, поскольку Vercel пока не имеет GitHub-интеграции с репозиторием `makhortov99-ctrl/MoonCycle`. Поэтому новый `git push` сам по себе **не обновит** сайт. Для последующих обновлений нужно повторить деплой через Vercel или подключить репозиторий к проекту в Vercel.
 
-В Windows установите Node.js и pnpm, затем выполните `pnpm install --frozen-lockfile`, `pnpm test`, `pnpm build`, `pnpm preview`. Для публикации загрузите содержимое `dist` на статический HTTPS-хостинг. Выберите стабильный адрес и сохраняйте его при обновлениях: IndexedDB привязана к origin. Фактическая публикация в рамках разработки не выполнена.
-
-Вариант для GitHub Pages: создайте отдельный репозиторий без персональных данных, настройте публикацию статического содержимого `dist` через Pages/CI и проверьте HTTPS-адрес. В настройках Pages выберите GitHub Actions и загрузку артефакта с содержимым `dist` по [официальной инструкции GitHub](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). При размещении в подпапке измените `base`, `start_url`, `scope` и `id` в конфигурации Vite/PWA перед сборкой. Для корня домена текущие значения уже подходят.
+Для локальной проверки в Windows установите Node.js и pnpm, затем выполните `pnpm install --frozen-lockfile`, `pnpm test`, `pnpm build`, `pnpm preview`. Сохраняйте текущий публичный адрес при обновлениях: IndexedDB привязана к origin.
 
 `localhost` на Windows недоступен iPhone как его собственный localhost. Для service worker нужен [безопасный HTTPS-контекст](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Secure_Contexts) (localhost подходит лишь для локальной разработки). После публикации откройте адрес в Safari на iPhone, дождитесь первой загрузки, через меню «Поделиться» выберите «На экран Домой» и включите «Открывать как веб-приложение», если этот вариант показан; см. [инструкцию Apple](https://support.apple.com/en-az/guide/iphone/iphea86e5236/26/ios/26). Рекомендуется установить его **до** ввода реальных данных: хранилища вкладки Safari и установленного приложения могут различаться. Проверьте работу в авиарежиме после первой успешной загрузки.
